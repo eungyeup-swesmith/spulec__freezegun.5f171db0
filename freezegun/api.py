@@ -555,8 +555,8 @@ class StepTickTimeFactory:
         self.step_width = step_width
 
     def __call__(self) -> datetime.datetime:
-        return_time = self.time_to_freeze
         self.tick()
+        return_time = self.time_to_freeze
         return return_time
 
     def tick(self, delta: Union[datetime.timedelta, float, None]=None) -> datetime.datetime:
