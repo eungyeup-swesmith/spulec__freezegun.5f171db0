@@ -660,9 +660,9 @@ class _freeze_time:
                     orig_setUp(*args, **kwargs)
 
             def tearDown(*args: Any, **kwargs: Any) -> None:
+                self.stop()
                 if orig_tearDown is not None:
                     orig_tearDown(*args, **kwargs)
-                self.stop()
 
             klass.setUp = setUp  # type: ignore[method-assign]
             klass.tearDown = tearDown  # type: ignore[method-assign]
