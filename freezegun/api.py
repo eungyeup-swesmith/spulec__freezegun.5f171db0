@@ -378,13 +378,13 @@ class FakeDatetime(real_datetime, FakeDate, metaclass=FakeDatetimeMeta):
         else:
             return result  # type: ignore
 
-    def astimezone(self, tz: Optional[datetime.tzinfo]=None) -> "FakeDatetime":
+    def astimezone(self, tz: Optional[datetime.tzinfo] = None) -> "FakeDatetime":
         if tz is None:
             tz = tzlocal()
         return datetime_to_fakedatetime(real_datetime.astimezone(self, tz))
 
     @classmethod
-    def fromtimestamp(cls, t: float, tz: Optional[datetime.tzinfo]=None) -> "FakeDatetime":
+    def fromtimestamp(cls, t: float, tz: Optional[datetime.tzinfo] = None) -> "FakeDatetime":
         if tz is None:
             tz = dateutil.tz.tzoffset("freezegun", cls._tz_offset())
             result = real_datetime.fromtimestamp(t, tz=tz).replace(tzinfo=None)
@@ -394,7 +394,7 @@ class FakeDatetime(real_datetime, FakeDate, metaclass=FakeDatetimeMeta):
 
     def timestamp(self) -> float:
         if self.tzinfo is None:
-            return (self - _EPOCH - self._tz_offset()).total_seconds()  # type: ignore
+            return (self - _EPOCH + self._tz_offset()).total_seconds()  # type: ignore
         return (self - _EPOCHTZ).total_seconds()  # type: ignore
 
     @classmethod
@@ -412,7 +412,6 @@ class FakeDatetime(real_datetime, FakeDate, metaclass=FakeDatetimeMeta):
     @property
     def nanosecond(self) -> int:
         try:
-            # noinspection PyUnresolvedReferences
             return real_datetime.nanosecond  # type: ignore
         except AttributeError:
             return 0
