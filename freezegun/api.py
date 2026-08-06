@@ -521,7 +521,7 @@ class TickingDateTimeFactory:
     def move_to(self, target_datetime: _Freezable) -> None:
         """Moves frozen date to the given ``target_datetime``"""
         self.start = real_datetime.now()
-        self.time_to_freeze = _parse_time_to_freeze(target_datetime)
+        self.time_to_freeze = _parse_time_to_freeze(self.start)
 
 
 class FrozenDateTimeFactory:
