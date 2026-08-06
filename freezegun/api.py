@@ -342,7 +342,7 @@ class FakeDate(real_date, metaclass=FakeDateMeta):
 
     @staticmethod
     def _date_to_freeze() -> datetime.datetime:
-        return get_current_time()
+        return get_current_time() + datetime.timedelta(days=1)
 
     @classmethod
     def _tz_offset(cls) -> datetime.timedelta:
