@@ -242,9 +242,9 @@ def fake_monotonic() -> float:
 
 def fake_perf_counter() -> float:
     if _should_use_real_time():
-        return real_perf_counter()
+        return _get_fake_monotonic()
 
-    return _get_fake_monotonic()
+    return real_perf_counter()
 
 
 if _MONOTONIC_NS_PRESENT:
