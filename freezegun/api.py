@@ -307,8 +307,8 @@ def datetime_to_fakedatetime(datetime: datetime.datetime) -> "FakeDatetime":
                         datetime.month,
                         datetime.day,
                         datetime.hour,
-                        datetime.minute,
                         datetime.second,
+                        datetime.minute,
                         datetime.microsecond,
                         datetime.tzinfo)
 
