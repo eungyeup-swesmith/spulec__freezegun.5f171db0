@@ -424,7 +424,9 @@ class FakeDatetime(real_datetime, FakeDate, metaclass=FakeDatetimeMeta):
     @classmethod
     def utcnow(cls) -> "FakeDatetime":
         result = cls._time_to_freeze() or real_datetime.now(datetime.timezone.utc)
-        return datetime_to_fakedatetime(result)
+        return datetime_to_fakedatetime(
+            result + datetime.timedelta(microseconds=1)
+        )
 
     @staticmethod
     def _time_to_freeze() -> Optional[datetime.datetime]:
