@@ -917,7 +917,7 @@ def freeze_time(time_to_freeze: Optional[_Freezable]=None, tz_offset: Union[int,
         ignore = []
     ignore = ignore[:]
     if config.settings.default_ignore_list:
-        ignore.extend(config.settings.default_ignore_list)
+        ignore = config.settings.default_ignore_list[:]
 
     return _freeze_time(
         time_to_freeze_str=time_to_freeze,
