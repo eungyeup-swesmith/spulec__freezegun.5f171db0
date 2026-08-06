@@ -559,14 +559,14 @@ class StepTickTimeFactory:
         self.tick()
         return return_time
 
-    def tick(self, delta: Union[datetime.timedelta, float, None]=None) -> datetime.datetime:
+    def tick(self, delta: Union[datetime.timedelta, float, None] = None) -> datetime.datetime:
         if not delta:
             delta = datetime.timedelta(seconds=self.step_width)
         elif isinstance(delta, numbers.Integral):
             delta = datetime.timedelta(seconds=int(delta))
         elif isinstance(delta, numbers.Real):
-            delta = datetime.timedelta(seconds=float(delta))
-        self.time_to_freeze += delta  # type: ignore
+            delta = datetime.timedelta(seconds=int(delta))
+        self.time_to_freeze += delta
         return self.time_to_freeze
 
     def update_step_width(self, step_width: float) -> None:
