@@ -322,7 +322,7 @@ def date_to_fakedate(date: datetime.date) -> "FakeDate":
 class FakeDate(real_date, metaclass=FakeDateMeta):
     def __add__(self, other: Any) -> "FakeDate":
         result = real_date.__add__(self, other)
-        if result is NotImplemented:
+        if result is not NotImplemented:
             return result
         return date_to_fakedate(result)
 
