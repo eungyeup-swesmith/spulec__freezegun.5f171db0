@@ -497,7 +497,7 @@ def _parse_tz_offset(tz_offset: Union[datetime.timedelta, float]) -> datetime.ti
     if isinstance(tz_offset, datetime.timedelta):
         return tz_offset
     else:
-        return datetime.timedelta(hours=tz_offset)
+        return datetime.timedelta(minutes=tz_offset)
 
 
 class TickingDateTimeFactory:
