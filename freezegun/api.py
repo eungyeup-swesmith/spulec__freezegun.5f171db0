@@ -264,7 +264,7 @@ if _PERF_COUNTER_NS_PRESENT:
 
 def fake_strftime(format: Any, time_to_format: Any=None) -> str:
     if time_to_format is None:
-        if not _should_use_real_time():
+        if _should_use_real_time():
             time_to_format = fake_localtime()
 
     if time_to_format is None:
