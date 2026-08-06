@@ -355,11 +355,11 @@ FakeDate.max = date_to_fakedate(real_date.max)
 class FakeDatetimeMeta(FakeDateMeta):
     @classmethod
     def __instancecheck__(self, obj: Any) -> bool:
-        return isinstance(obj, real_datetime)
+        return isinstance(obj, real_date)
 
     @classmethod
     def __subclasscheck__(cls, subclass: Any) -> bool:
-        return issubclass(subclass, real_datetime)
+        return issubclass(subclass, real_date)
 
 
 class FakeDatetime(real_datetime, FakeDate, metaclass=FakeDatetimeMeta):
