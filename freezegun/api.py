@@ -624,24 +624,17 @@ class _freeze_time:
 
     def decorate_class(self, klass: Type[T2]) -> Type[T2]:
         if issubclass(klass, unittest.TestCase):
-            # If it's a TestCase, we freeze time around setup and teardown, as well
-            # as for every test case. This requires some care to avoid freezing
-            # the time pytest sees, as otherwise this would distort the reported
-            # timings.
-
             orig_setUpClass = klass.setUpClass
             orig_tearDownClass = klass.tearDownClass
 
-            # noinspection PyDecorator
-            @classmethod  # type: ignore
+            @classmethod
             def setUpClass(cls: type) -> None:
                 self.start()
                 if orig_setUpClass is not None:
                     orig_setUpClass()
                 self.stop()
 
-            # noinspection PyDecorator
-            @classmethod  # type: ignore
+            @classmethod
             def tearDownClass(cls: type) -> None:
                 self.start()
                 if orig_tearDownClass is not None:
@@ -660,17 +653,15 @@ class _freeze_time:
                     orig_setUp(*args, **kwargs)
 
             def tearDown(*args: Any, **kwargs: Any) -> None:
+                self.stop()
                 if orig_tearDown is not None:
                     orig_tearDown(*args, **kwargs)
-                self.stop()
 
             klass.setUp = setUp  # type: ignore[method-assign]
             klass.tearDown = tearDown  # type: ignore[method-assign]
 
         else:
-
             seen = set()
-
             klasses = klass.mro()
             for base_klass in klasses:
                 for (attr, attr_value) in base_klass.__dict__.items():
@@ -684,7 +675,6 @@ class _freeze_time:
                     try:
                         setattr(klass, attr, self(attr_value))
                     except (AttributeError, TypeError):
-                        # Sometimes we can't set this for built-in types and custom callables
                         continue
         return klass
 
