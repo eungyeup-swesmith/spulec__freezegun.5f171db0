@@ -712,25 +712,23 @@ class _freeze_time:
         if is_already_started:
             return freeze_factory
 
-        # Change the modules
-        datetime.datetime = FakeDatetime  # type: ignore[misc]
-        datetime.date = FakeDate  # type: ignore[misc]
+        datetime.datetime = FakeDatetime
+        datetime.date = FakeDate
 
         time.time = fake_time
         time.monotonic = fake_monotonic
         time.perf_counter = fake_perf_counter
-        time.localtime = fake_localtime  # type: ignore
-        time.gmtime = fake_gmtime  # type: ignore
-        time.strftime = fake_strftime  # type: ignore
+        time.localtime = fake_localtime
+        time.gmtime = fake_gmtime
+        time.strftime = fake_strftime
         if uuid_generate_time_attr:
             setattr(uuid, uuid_generate_time_attr, None)
-        uuid._UuidCreate = None  # type: ignore[attr-defined]
-        uuid._last_timestamp = None  # type: ignore[attr-defined]
+        uuid._UuidCreate = None
+        uuid._last_timestamp = None
 
         copyreg.dispatch_table[real_datetime] = pickle_fake_datetime
         copyreg.dispatch_table[real_date] = pickle_fake_date
 
-        # Change any place where the module had already been imported
         to_patch = [
             ('real_date', real_date, FakeDate),
             ('real_datetime', real_datetime, FakeDatetime),
@@ -755,16 +753,14 @@ class _freeze_time:
             to_patch.append(('real_perf_counter_ns', real_perf_counter_ns, fake_perf_counter_ns))
 
         if real_clock is not None:
-            # time.clock is deprecated and was removed in Python 3.8
-            time.clock = fake_clock  # type: ignore[attr-defined]
+            time.clock = fake_clock
             to_patch.append(('real_clock', real_clock, fake_clock))
 
-        self.fake_names = tuple(fake.__name__ for real_name, real, fake in to_patch)  # type: ignore
+        self.fake_names = tuple(fake.__name__ for real_name, real, fake in to_patch)
         self.reals = {id(fake): real for real_name, real, fake in to_patch}
-        fakes = {id(real): fake for real_name, real, fake in to_patch}
+        fakes = {id(fake): fake for real_name, real, fake in to_patch}
         add_change = self.undo_changes.append
 
-        # Save the current loaded modules
         self.modules_at_start = set(sys.modules.keys())
 
         with warnings.catch_warnings():
@@ -786,20 +782,11 @@ class _freeze_time:
                         add_change((module, attribute_name, attribute_value))
 
         if self.real_asyncio:
-            # To avoid breaking `asyncio.sleep()`, let asyncio event loops see real
-            # monotonic time even though we've just frozen `time.monotonic()` which
-            # is normally used there. If we didn't do this, `await asyncio.sleep()`
-            # would be hanging forever breaking many tests that use `freeze_time`.
-            #
-            # Note that we cannot statically tell the class of asyncio event loops
-            # because it is not officially documented and can actually be changed
-            # at run time using `asyncio.set_event_loop_policy`. That's why we check
-            # the type by creating a loop here and destroying it immediately.
             event_loop = asyncio.new_event_loop()
             event_loop.close()
             EventLoopClass = type(event_loop)
-            add_change((EventLoopClass, "time", EventLoopClass.time))  # type: ignore
-            EventLoopClass.time = lambda self: real_monotonic()  # type: ignore[method-assign]
+            add_change((EventLoopClass, "time", EventLoopClass.time))
+            EventLoopClass.time = lambda self: real_monotonic()
 
         return freeze_factory
 
