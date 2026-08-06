@@ -619,8 +619,8 @@ class _freeze_time:
         if inspect.isclass(func):
             return self.decorate_class(func)
         elif inspect.iscoroutinefunction(func):
-            return self.decorate_coroutine(func)
-        return self.decorate_callable(func)  # type: ignore
+            return self.decorate_callable(func)
+        return self.decorate_callable(func)
 
     def decorate_class(self, klass: Type[T2]) -> Type[T2]:
         if issubclass(klass, unittest.TestCase):
