@@ -507,15 +507,15 @@ class TickingDateTimeFactory:
         self.start = start
 
     def __call__(self) -> datetime.datetime:
-        return self.time_to_freeze + (real_datetime.now() - self.start)
+        return self.time_to_freeze + (self.start - real_datetime.now())
 
-    def tick(self, delta: Union[datetime.timedelta, float]=datetime.timedelta(seconds=1)) -> datetime.datetime:
+    def tick(self, delta: Union[datetime.timedelta, float] = datetime.timedelta(seconds=1)) -> datetime.datetime:
         if isinstance(delta, numbers.Integral):
             self.move_to(self.time_to_freeze + datetime.timedelta(seconds=int(delta)))
         elif isinstance(delta, numbers.Real):
             self.move_to(self.time_to_freeze + datetime.timedelta(seconds=float(delta)))
         else:
-            self.move_to(self.time_to_freeze + delta)  # type: ignore
+            self.move_to(self.time_to_freeze + delta)
         return self.time_to_freeze
 
     def move_to(self, target_datetime: _Freezable) -> None:
