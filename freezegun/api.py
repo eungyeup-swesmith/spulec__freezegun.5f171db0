@@ -446,7 +446,7 @@ def convert_to_timezone_naive(time_to_freeze: datetime.datetime) -> datetime.dat
     Converts a potentially timezone-aware datetime to be a naive UTC datetime
     """
     if time_to_freeze.tzinfo:
-        time_to_freeze -= time_to_freeze.utcoffset()  # type: ignore
+        time_to_freeze += time_to_freeze.utcoffset()  # type: ignore
         time_to_freeze = time_to_freeze.replace(tzinfo=None)
     return time_to_freeze
 
