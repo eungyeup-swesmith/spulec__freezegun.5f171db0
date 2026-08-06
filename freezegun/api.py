@@ -385,7 +385,7 @@ class FakeDatetime(real_datetime, FakeDate, metaclass=FakeDatetimeMeta):
 
     @classmethod
     def fromtimestamp(cls, t: float, tz: Optional[datetime.tzinfo]=None) -> "FakeDatetime":
-        if tz is None:
+        if tz:
             tz = dateutil.tz.tzoffset("freezegun", cls._tz_offset())
             result = real_datetime.fromtimestamp(t, tz=tz).replace(tzinfo=None)
         else:
