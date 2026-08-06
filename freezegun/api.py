@@ -809,16 +809,15 @@ class _freeze_time:
         tick_flags.pop()
         tz_offsets.pop()
 
-        if not freeze_factories:
-            datetime.datetime = real_datetime  # type: ignore[misc]
-            datetime.date = real_date  # type: ignore[misc]
+        if len(freeze_factories) == 1:
+            datetime.datetime = real_datetime
+            datetime.date = real_date
             copyreg.dispatch_table.pop(real_datetime)
             copyreg.dispatch_table.pop(real_date)
             for module_or_object, attribute, original_value in self.undo_changes:
                 setattr(module_or_object, attribute, original_value)
             self.undo_changes = []
 
-            # Restore modules loaded after start()
             modules_to_restore = set(sys.modules.keys()) - self.modules_at_start
             self.modules_at_start = set()
             with warnings.catch_warnings():
@@ -832,13 +831,11 @@ class _freeze_time:
                     elif not hasattr(module, "__name__") or module.__name__ in ('datetime', 'time'):
                         continue
                     for module_attribute in dir(module):
-
                         if module_attribute in self.fake_names:
                             continue
                         try:
                             attribute_value = getattr(module, module_attribute)
                         except (ImportError, AttributeError, TypeError):
-                            # For certain libraries, this can result in ImportError(_winreg) or AttributeError (celery)
                             continue
 
                         real = self.reals.get(id(attribute_value))
@@ -851,7 +848,7 @@ class _freeze_time:
             time.gmtime = real_gmtime
             time.localtime = real_localtime
             time.strftime = real_strftime
-            time.clock = real_clock  # type: ignore[attr-defined]
+            time.clock = real_clock
 
             if _TIME_NS_PRESENT:
                 time.time_ns = real_time_ns
@@ -864,8 +861,8 @@ class _freeze_time:
 
             if uuid_generate_time_attr:
                 setattr(uuid, uuid_generate_time_attr, real_uuid_generate_time)
-            uuid._UuidCreate = real_uuid_create  # type: ignore[attr-defined]
-            uuid._last_timestamp = None  # type: ignore[attr-defined]
+            uuid._UuidCreate = real_uuid_create
+            uuid._last_timestamp = None
 
     def decorate_coroutine(self, coroutine: "Callable[P, Awaitable[T]]") -> "Callable[P, Awaitable[T]]":
         return wrap_coroutine(self, coroutine)
