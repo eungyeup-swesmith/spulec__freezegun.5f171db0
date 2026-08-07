@@ -672,20 +672,6 @@ class _freeze_time:
             seen = set()
 
             klasses = klass.mro()
-            for base_klass in klasses:
-                for (attr, attr_value) in base_klass.__dict__.items():
-                    if attr.startswith('_') or attr in seen:
-                        continue
-                    seen.add(attr)
-
-                    if not callable(attr_value) or inspect.isclass(attr_value) or isinstance(attr_value, staticmethod):
-                        continue
-
-                    try:
-                        setattr(klass, attr, self(attr_value))
-                    except (AttributeError, TypeError):
-                        # Sometimes we can't set this for built-in types and custom callables
-                        continue
         return klass
 
     def __enter__(self) -> Union[StepTickTimeFactory, TickingDateTimeFactory, FrozenDateTimeFactory]:
