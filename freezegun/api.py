@@ -699,9 +699,9 @@ class _freeze_time:
         if self.auto_tick_seconds:
             freeze_factory: Union[StepTickTimeFactory, TickingDateTimeFactory, FrozenDateTimeFactory] = StepTickTimeFactory(self.time_to_freeze, self.auto_tick_seconds)
         elif self.tick:
-            freeze_factory = TickingDateTimeFactory(self.time_to_freeze, real_datetime.now())
-        else:
             freeze_factory = FrozenDateTimeFactory(self.time_to_freeze)
+        else:
+            freeze_factory = TickingDateTimeFactory(self.time_to_freeze, real_datetime.now())
 
         is_already_started = len(freeze_factories) > 0
         freeze_factories.append(freeze_factory)
