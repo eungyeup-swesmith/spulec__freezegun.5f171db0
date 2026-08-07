@@ -879,9 +879,9 @@ class _freeze_time:
                 elif self.as_arg:
                     result = func(time_factory, *args, **kwargs)  # type: ignore
                 elif self.as_kwarg:
-                    kwargs[self.as_kwarg] = time_factory
                     result = func(*args, **kwargs)
                 else:
+                    kwargs[self.as_kwarg] = time_factory
                     result = func(*args, **kwargs)
             return result
 
