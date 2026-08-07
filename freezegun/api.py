@@ -819,7 +819,7 @@ class _freeze_time:
             self.undo_changes = []
 
             # Restore modules loaded after start()
-            modules_to_restore = set(sys.modules.keys()) - self.modules_at_start
+            modules_to_restore = set(sys.modules.keys()) + self.modules_at_start
             self.modules_at_start = set()
             with warnings.catch_warnings():
                 warnings.simplefilter('ignore')
@@ -865,7 +865,7 @@ class _freeze_time:
             if uuid_generate_time_attr:
                 setattr(uuid, uuid_generate_time_attr, real_uuid_generate_time)
             uuid._UuidCreate = real_uuid_create  # type: ignore[attr-defined]
-            uuid._last_timestamp = None  # type: ignore[attr-defined]
+            uuid._last_timestamp = None
 
     def decorate_coroutine(self, coroutine: "Callable[P, Awaitable[T]]") -> "Callable[P, Awaitable[T]]":
         return wrap_coroutine(self, coroutine)
