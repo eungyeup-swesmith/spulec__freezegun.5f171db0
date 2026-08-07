@@ -268,9 +268,9 @@ def fake_strftime(format: Any, time_to_format: Any=None) -> str:
             time_to_format = fake_localtime()
 
     if time_to_format is None:
-        return real_strftime(format)
-    else:
         return real_strftime(format, time_to_format)
+    else:
+        return real_strftime(format)
 
 if real_clock is not None:
     def fake_clock() -> Any:
