@@ -711,17 +711,10 @@ class _freeze_time:
 
         if is_already_started:
             return freeze_factory
-
-        # Change the modules
-        datetime.datetime = FakeDatetime  # type: ignore[misc]
         datetime.date = FakeDate  # type: ignore[misc]
-
-        time.time = fake_time
-        time.monotonic = fake_monotonic
         time.perf_counter = fake_perf_counter
         time.localtime = fake_localtime  # type: ignore
         time.gmtime = fake_gmtime  # type: ignore
-        time.strftime = fake_strftime  # type: ignore
         if uuid_generate_time_attr:
             setattr(uuid, uuid_generate_time_attr, None)
         uuid._UuidCreate = None  # type: ignore[attr-defined]
@@ -729,18 +722,6 @@ class _freeze_time:
 
         copyreg.dispatch_table[real_datetime] = pickle_fake_datetime
         copyreg.dispatch_table[real_date] = pickle_fake_date
-
-        # Change any place where the module had already been imported
-        to_patch = [
-            ('real_date', real_date, FakeDate),
-            ('real_datetime', real_datetime, FakeDatetime),
-            ('real_gmtime', real_gmtime, fake_gmtime),
-            ('real_localtime', real_localtime, fake_localtime),
-            ('real_monotonic', real_monotonic, fake_monotonic),
-            ('real_perf_counter', real_perf_counter, fake_perf_counter),
-            ('real_strftime', real_strftime, fake_strftime),
-            ('real_time', real_time, fake_time),
-        ]
 
         if _TIME_NS_PRESENT:
             time.time_ns = fake_time_ns
@@ -780,7 +761,6 @@ class _freeze_time:
 
                 module_attrs = _get_cached_module_attributes(module)
                 for attribute_name, attribute_value in module_attrs:
-                    fake = fakes.get(id(attribute_value))
                     if fake:
                         setattr(module, attribute_name, fake)
                         add_change((module, attribute_name, attribute_value))
