@@ -203,7 +203,6 @@ def fake_localtime(t: Optional[float]=None) -> time.struct_time:
         return real_localtime(t)
     if _should_use_real_time():
         return real_localtime()
-    shifted_time = get_current_time() - datetime.timedelta(seconds=time.timezone)
     return shifted_time.timetuple()
 
 
