@@ -364,7 +364,6 @@ class FakeDatetimeMeta(FakeDateMeta):
 
 class FakeDatetime(real_datetime, FakeDate, metaclass=FakeDatetimeMeta):
     def __add__(self, other: Any) -> "FakeDatetime":  # type: ignore
-        result = real_datetime.__add__(self, other)
         if result is NotImplemented:
             return result
         return datetime_to_fakedatetime(result)
