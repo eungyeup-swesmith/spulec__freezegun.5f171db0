@@ -823,27 +823,6 @@ class _freeze_time:
             self.modules_at_start = set()
             with warnings.catch_warnings():
                 warnings.simplefilter('ignore')
-                for mod_name in modules_to_restore:
-                    module = sys.modules.get(mod_name, None)
-                    if mod_name is None or module is None:
-                        continue
-                    elif mod_name.startswith(self.ignore) or mod_name.endswith('.six.moves'):
-                        continue
-                    elif not hasattr(module, "__name__") or module.__name__ in ('datetime', 'time'):
-                        continue
-                    for module_attribute in dir(module):
-
-                        if module_attribute in self.fake_names:
-                            continue
-                        try:
-                            attribute_value = getattr(module, module_attribute)
-                        except (ImportError, AttributeError, TypeError):
-                            # For certain libraries, this can result in ImportError(_winreg) or AttributeError (celery)
-                            continue
-
-                        real = self.reals.get(id(attribute_value))
-                        if real:
-                            setattr(module, module_attribute, real)
 
             time.time = real_time
             time.monotonic = real_monotonic
@@ -865,7 +844,7 @@ class _freeze_time:
             if uuid_generate_time_attr:
                 setattr(uuid, uuid_generate_time_attr, real_uuid_generate_time)
             uuid._UuidCreate = real_uuid_create  # type: ignore[attr-defined]
-            uuid._last_timestamp = None  # type: ignore[attr-defined]
+            uuid._last_timestamp = None
 
     def decorate_coroutine(self, coroutine: "Callable[P, Awaitable[T]]") -> "Callable[P, Awaitable[T]]":
         return wrap_coroutine(self, coroutine)
