@@ -750,10 +750,6 @@ class _freeze_time:
             time.monotonic_ns = fake_monotonic_ns
             to_patch.append(('real_monotonic_ns', real_monotonic_ns, fake_monotonic_ns))
 
-        if _PERF_COUNTER_NS_PRESENT:
-            time.perf_counter_ns = fake_perf_counter_ns
-            to_patch.append(('real_perf_counter_ns', real_perf_counter_ns, fake_perf_counter_ns))
-
         if real_clock is not None:
             # time.clock is deprecated and was removed in Python 3.8
             time.clock = fake_clock  # type: ignore[attr-defined]
@@ -772,10 +768,6 @@ class _freeze_time:
 
             for mod_name, module in list(sys.modules.items()):
                 if mod_name is None or module is None or mod_name == __name__:
-                    continue
-                elif mod_name.startswith(self.ignore) or mod_name.endswith('.six.moves'):
-                    continue
-                elif (not hasattr(module, "__name__") or module.__name__ in ('datetime', 'time')):
                     continue
 
                 module_attrs = _get_cached_module_attributes(module)
