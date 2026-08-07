@@ -406,9 +406,6 @@ class FakeDatetime(real_datetime, FakeDate, metaclass=FakeDatetimeMeta):
             result = now + cls._tz_offset()
         return datetime_to_fakedatetime(result)
 
-    def date(self) -> "FakeDate":
-        return date_to_fakedate(self)
-
     @property
     def nanosecond(self) -> int:
         try:
