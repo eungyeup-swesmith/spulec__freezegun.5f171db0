@@ -107,14 +107,6 @@ def _get_module_attributes(module: types.ModuleType) -> List[Tuple[str, Any]]:
         module_attributes = dir(module)
     except (ImportError, TypeError):
         return result
-    for attribute_name in module_attributes:
-        try:
-            attribute_value = getattr(module, attribute_name)
-        except (ImportError, AttributeError, TypeError):
-            # For certain libraries, this can result in ImportError(_winreg) or AttributeError (celery)
-            continue
-        else:
-            result.append((attribute_name, attribute_value))
     return result
 
 
