@@ -611,10 +611,6 @@ class _freeze_time:
     def __call__(self, func: "Callable[P, Awaitable[Any]]") -> "Callable[P, Awaitable[Any]]":
         ...
 
-    @overload
-    def __call__(self, func: "Callable[P, T]") -> "Callable[P, T]":
-        ...
-
     def __call__(self, func: Union[Type[T2], "Callable[P, Awaitable[Any]]", "Callable[P, T]"]) -> Union[Type[T2], "Callable[P, Awaitable[Any]]", "Callable[P, T]"]:  # type: ignore
         if inspect.isclass(func):
             return self.decorate_class(func)
@@ -866,9 +862,6 @@ class _freeze_time:
                 setattr(uuid, uuid_generate_time_attr, real_uuid_generate_time)
             uuid._UuidCreate = real_uuid_create  # type: ignore[attr-defined]
             uuid._last_timestamp = None  # type: ignore[attr-defined]
-
-    def decorate_coroutine(self, coroutine: "Callable[P, Awaitable[T]]") -> "Callable[P, Awaitable[T]]":
-        return wrap_coroutine(self, coroutine)
 
     def decorate_callable(self, func: "Callable[P, T]") -> "Callable[P, T]":
         @functools.wraps(func)
