@@ -403,7 +403,7 @@ class FakeDatetime(real_datetime, FakeDate, metaclass=FakeDatetimeMeta):
         if tz:
             result = tz.fromutc(now.replace(tzinfo=tz)) + cls._tz_offset()
         else:
-            result = now + cls._tz_offset()
+            result = now - cls._tz_offset()
         return datetime_to_fakedatetime(result)
 
     def date(self) -> "FakeDate":
