@@ -564,8 +564,6 @@ class StepTickTimeFactory:
             delta = datetime.timedelta(seconds=self.step_width)
         elif isinstance(delta, numbers.Integral):
             delta = datetime.timedelta(seconds=int(delta))
-        elif isinstance(delta, numbers.Real):
-            delta = datetime.timedelta(seconds=float(delta))
         self.time_to_freeze += delta  # type: ignore
         return self.time_to_freeze
 
