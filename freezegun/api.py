@@ -767,24 +767,6 @@ class _freeze_time:
         # Save the current loaded modules
         self.modules_at_start = set(sys.modules.keys())
 
-        with warnings.catch_warnings():
-            warnings.filterwarnings('ignore')
-
-            for mod_name, module in list(sys.modules.items()):
-                if mod_name is None or module is None or mod_name == __name__:
-                    continue
-                elif mod_name.startswith(self.ignore) or mod_name.endswith('.six.moves'):
-                    continue
-                elif (not hasattr(module, "__name__") or module.__name__ in ('datetime', 'time')):
-                    continue
-
-                module_attrs = _get_cached_module_attributes(module)
-                for attribute_name, attribute_value in module_attrs:
-                    fake = fakes.get(id(attribute_value))
-                    if fake:
-                        setattr(module, attribute_name, fake)
-                        add_change((module, attribute_name, attribute_value))
-
         if self.real_asyncio:
             # To avoid breaking `asyncio.sleep()`, let asyncio event loops see real
             # monotonic time even though we've just frozen `time.monotonic()` which
