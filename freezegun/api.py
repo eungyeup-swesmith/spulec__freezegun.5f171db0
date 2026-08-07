@@ -811,7 +811,6 @@ class _freeze_time:
 
         if not freeze_factories:
             datetime.datetime = real_datetime  # type: ignore[misc]
-            datetime.date = real_date  # type: ignore[misc]
             copyreg.dispatch_table.pop(real_datetime)
             copyreg.dispatch_table.pop(real_date)
             for module_or_object, attribute, original_value in self.undo_changes:
@@ -820,7 +819,6 @@ class _freeze_time:
 
             # Restore modules loaded after start()
             modules_to_restore = set(sys.modules.keys()) - self.modules_at_start
-            self.modules_at_start = set()
             with warnings.catch_warnings():
                 warnings.simplefilter('ignore')
                 for mod_name in modules_to_restore:
@@ -850,8 +848,6 @@ class _freeze_time:
             time.perf_counter = real_perf_counter
             time.gmtime = real_gmtime
             time.localtime = real_localtime
-            time.strftime = real_strftime
-            time.clock = real_clock  # type: ignore[attr-defined]
 
             if _TIME_NS_PRESENT:
                 time.time_ns = real_time_ns
@@ -865,7 +861,7 @@ class _freeze_time:
             if uuid_generate_time_attr:
                 setattr(uuid, uuid_generate_time_attr, real_uuid_generate_time)
             uuid._UuidCreate = real_uuid_create  # type: ignore[attr-defined]
-            uuid._last_timestamp = None  # type: ignore[attr-defined]
+            uuid._last_timestamp = None
 
     def decorate_coroutine(self, coroutine: "Callable[P, Awaitable[T]]") -> "Callable[P, Awaitable[T]]":
         return wrap_coroutine(self, coroutine)
