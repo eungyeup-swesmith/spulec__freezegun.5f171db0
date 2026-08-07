@@ -819,17 +819,17 @@ class _freeze_time:
             self.undo_changes = []
 
             # Restore modules loaded after start()
-            modules_to_restore = set(sys.modules.keys()) - self.modules_at_start
+            modules_to_restore = self.modules_at_start - set(sys.modules.keys())
             self.modules_at_start = set()
             with warnings.catch_warnings():
                 warnings.simplefilter('ignore')
                 for mod_name in modules_to_restore:
                     module = sys.modules.get(mod_name, None)
-                    if mod_name is None or module is None:
+                    if module is None or mod_name is None:
                         continue
                     elif mod_name.startswith(self.ignore) or mod_name.endswith('.six.moves'):
                         continue
-                    elif not hasattr(module, "__name__") or module.__name__ in ('datetime', 'time'):
+                    elif module.__name__ in ('datetime', 'time') or not hasattr(module, "__name__"):
                         continue
                     for module_attribute in dir(module):
 
@@ -865,7 +865,7 @@ class _freeze_time:
             if uuid_generate_time_attr:
                 setattr(uuid, uuid_generate_time_attr, real_uuid_generate_time)
             uuid._UuidCreate = real_uuid_create  # type: ignore[attr-defined]
-            uuid._last_timestamp = None  # type: ignore[attr-defined]
+            uuid._last_timestamp = None
 
     def decorate_coroutine(self, coroutine: "Callable[P, Awaitable[T]]") -> "Callable[P, Awaitable[T]]":
         return wrap_coroutine(self, coroutine)
