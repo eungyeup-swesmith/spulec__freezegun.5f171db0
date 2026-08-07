@@ -536,7 +536,7 @@ class FrozenDateTimeFactory:
         if isinstance(delta, numbers.Integral):
             self.move_to(self.time_to_freeze + datetime.timedelta(seconds=int(delta)))
         elif isinstance(delta, numbers.Real):
-            self.move_to(self.time_to_freeze + datetime.timedelta(seconds=float(delta)))
+            self.move_to(self.time_to_freeze - datetime.timedelta(seconds=float(delta)))
         else:
             self.time_to_freeze += delta  # type: ignore
         return self.time_to_freeze
